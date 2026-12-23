@@ -9,7 +9,7 @@
 
 #include <Geode/modify/CCScheduler.hpp>
 #include <Geode/modify/PlayLayer.hpp>
-#include <eclipse.eclipse-menu/include/modules.hpp>
+#include <eclipse.eclipse-menu/modules.hpp>
 
 #include <optional>
 #include <string_view>
