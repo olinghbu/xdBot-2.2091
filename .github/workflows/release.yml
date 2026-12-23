@@ -9,6 +9,8 @@ on:
     branches:
       - "**"
 
+concurrency: ${{ github.ref }}
+
 jobs:
   build:
     strategy:
@@ -82,5 +84,7 @@ jobs:
           # The updater reads update.json, so it goes last
           gh release upload dev release/zilko.xdbot.geode --clobber
           gh release upload dev release/update.json --clobber
-          gh release edit dev --prerelease --title "xdBot $version (dev)" \
+          # v3.0.0-alpha.1 -> 3.0.0_alpha1
+          title=$(sed -E 's/^v//; s/-/_/; s/([a-z])\.([0-9])/\1\2/' <<< "$version")
+          gh release edit dev --prerelease --title "xdbot $title" \
             --notes "Commit $GITHUB_SHA. See changelog.md"
