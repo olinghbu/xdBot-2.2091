@@ -1,4 +1,4 @@
-// Auto updater: checks the latest GitHub release of XDBOT_UPDATE_REPO and
+// Auto updater: checks the "dev" pre-release of XDBOT_UPDATE_REPO and
 // replaces the installed .geode. Geode loads the new version on next launch.
 //
 // XDBOT_UPDATE_REPO ("owner/repo") is set by CMake. Builds without it never
@@ -19,7 +19,7 @@ using namespace geode::prelude;
 namespace {
 
 const std::string RELEASE_URL =
-    "https://github.com/" XDBOT_UPDATE_REPO "/releases/latest/download/";
+    "https://github.com/" XDBOT_UPDATE_REPO "/releases/download/dev/";
 
 Result<> install(ByteVector const& data, VersionInfo const& expected) {
     auto mod = Mod::get();

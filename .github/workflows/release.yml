@@ -1,7 +1,7 @@
 name: Build and release
 
-# Every push is built. On main, if the version in mod.json has no release yet,
-# one is published and installed copies update themselves to it.
+# Every push is built. On main, if the version in mod.json is not published yet,
+# the "dev" pre-release is updated and installed copies update themselves to it.
 
 on:
   workflow_dispatch:
@@ -67,13 +67,20 @@ jobs:
         run: |
           set -euo pipefail
           version=$(jq -r .version mod.json)
-          if gh release view "$version" >/dev/null 2>&1; then
-            echo "$version is already released, nothing to publish"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/dev/update.json"
+          published=$(curl -sfL "$url" | jq -r .version || true)
+          if [ "$published" = "$version" ]; then
+            echo "$version is already published"
             exit 0
           fi
           mkdir release
           cp "$OUT"/*.geode release/zilko.xdbot.geode
           jq '{version}' mod.json > release/update.json
-          # Not a prerelease: the updater reads releases/latest
-          gh release create "$version" release/* --target "$GITHUB_SHA" \
-            --title "xdBot $version" --notes "See changelog.md" --latest
+          if ! gh release view dev >/dev/null 2>&1; then
+            gh release create dev --target "$GITHUB_SHA" --prerelease --title "xdBot dev" --notes ""
+          fi
+          # The updater reads update.json, so it goes last
+          gh release upload dev release/zilko.xdbot.geode --clobber
+          gh release upload dev release/update.json --clobber
+          gh release edit dev --prerelease --title "xdBot $version (dev)" \
+            --notes "Commit $GITHUB_SHA. See changelog.md"
