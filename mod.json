@@ -4,11 +4,17 @@
 		"win": "2.2091",
 		"android": "2.2091"
 	},
-	"version": "v3.0.0-alpha.2",
+	"version": "v3.0.0-alpha.3",
 	"id": "zilko.xdbot",
 	"name": "xdBot",
 	"developer": "Zilko",
 	"description": "Best Free Bot fr",
+	"dependencies": {
+		"eclipse.eclipse-menu": {
+			"version": ">=1.9.0",
+			"required": false
+		}
+	},
 	"settings": {
 		"button-setting": {
 			"type": "custom:button",

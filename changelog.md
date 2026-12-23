@@ -1,3 +1,7 @@
+# v3.0.0-alpha.3
+* xdBot now shows up in the cheat indicators of Eclipse Menu, QOLMod and Mega Hack. (Mega Hack support is experimental)
+* Click Between Frames can stay enabled: xdBot switches it to "Click on Steps" while recording or playing a macro, and restores your settings afterwards.
+
 # v3.0.0-alpha.2
 * Fixed crash when pausing a level.
 * Fixed crash when opening the button editor.
