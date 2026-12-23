@@ -232,11 +232,8 @@ bool ButtonEditLayer::init() {
     btn->setPosition({ 242, -144 });
     menu->addChild(btn);
 
-    ButtonSprite* spr1 = btn->getChildByType<ButtonSprite>(0);
-    NineSlice* spr2 = spr1->getChildByType<NineSlice>(0);
-    CCLabelBMFont* lbl = spr1->getChildByType<CCLabelBMFont>(0);
-    spr2->setOpacity(130);
-    lbl->setOpacity(130);
+    if (spr->m_BGSprite) spr->m_BGSprite->setOpacity(130);
+    if (spr->m_label) spr->m_label->setOpacity(130);
 
     addSprites();
 

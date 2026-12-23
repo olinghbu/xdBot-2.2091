@@ -1,3 +1,7 @@
+# v3.0.0-alpha.2
+* Fixed crash when pausing a level.
+* Fixed crash when opening the button editor.
+
 # v3.0.0-alpha.1
 * Port to Geometry Dash 2.2091 and Geode v6.
 * Based on the community Geode v5 port (v2.5.0) by slideglide and Function f(x).

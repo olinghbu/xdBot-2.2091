@@ -47,7 +47,7 @@ private:
             if (!Mod::get()->hasSavedValue(id)) {
                 lbl->setString("N/A");
                 btn->setEnabled(false);
-                auto ns = spr->getChildByType<NineSlice>(0);
+                auto ns = spr->m_BGSprite;
                 auto label = spr->getChildByType<CCLabelBMFont>(0);
                 if (ns) ns->setOpacity(120);
                 if (label) label->setOpacity(120);

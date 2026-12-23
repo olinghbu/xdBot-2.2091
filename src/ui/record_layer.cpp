@@ -84,16 +84,17 @@ class $modify(PauseLayer) {
             this,
             menu_selector(RecordLayer::openMenu2));
             
-            if (!Loader::get()->isModLoaded("geode.node-ids")) {
-                CCMenu* menu = CCMenu::create();
-                menu->setID("button"_spr);
-                addChild(menu);
+            // Since GD 2.2091 the side menus are inside "main-layer"
+            CCNode* menu = this->getChildByIDRecursive("right-button-menu");
+            if (!menu) {
+                auto fallback = CCMenu::create();
+                fallback->setID("button"_spr);
+                addChild(fallback);
                 btn->setPosition({214, 88});
-                menu->addChild(btn);
+                fallback->addChild(btn);
                 return;
             }
             
-            CCNode* menu = this->getChildByID("right-button-menu");
             menu->addChild(btn);
             menu->updateLayout();
         }

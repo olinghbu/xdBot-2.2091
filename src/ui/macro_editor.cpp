@@ -910,7 +910,7 @@ void MacroEditLayer::onSave(CCObject*) {
 void MacroEditLayer::toggleSaveButton(bool toggle) {
     ButtonSprite* btnSpr = saveBtn->getChildByType<ButtonSprite>(0);
     if (!btnSpr) return;
-    NineSlice* spr = btnSpr->getChildByType<NineSlice>(0);
+    auto spr = btnSpr->m_BGSprite;
     CCLabelBMFont* lbl = btnSpr->getChildByType<CCLabelBMFont>(0);
     
     saveBtn->setEnabled(toggle);
