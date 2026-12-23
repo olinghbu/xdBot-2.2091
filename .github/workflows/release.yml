@@ -1,0 +1,79 @@
+name: Build and release
+
+# Every push is built. On main, if the version in mod.json has no release yet,
+# one is published and installed copies update themselves to it.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+        - name: Windows
+          os: windows-latest
+
+        - name: Android32
+          os: ubuntu-latest
+          target: Android32
+
+        - name: Android64
+          os: ubuntu-latest
+          target: Android64
+
+    name: ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          bindings: geode-sdk/bindings
+          bindings-ref: main
+          combine: true
+          sdk: v6.1.0
+          target: ${{ matrix.config.target }}
+
+  package:
+    name: Package builds
+    runs-on: ubuntu-latest
+    needs: ['build']
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Build Output
+          path: ${{ steps.build.outputs.build-output }}
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT: ${{ steps.build.outputs.build-output }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version mod.json)
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "$version is already released, nothing to publish"
+            exit 0
+          fi
+          mkdir release
+          cp "$OUT"/*.geode release/zilko.xdbot.geode
+          jq '{version}' mod.json > release/update.json
+          # Not a prerelease: the updater reads releases/latest
+          gh release create "$version" release/* --target "$GITHUB_SHA" \
+            --title "xdBot $version" --notes "See changelog.md" --latest
